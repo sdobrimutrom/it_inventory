@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import * as api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { Link } from 'react-router-dom';
 
 function ServiceListPage() {
   const [services, setServices] = useState([]);
@@ -27,6 +28,7 @@ function ServiceListPage() {
   return (
     <div className="container">
       <h2>Список сервисов</h2>
+      <Link to="/services/new" className="btn btn-primary">Создать сервис</Link>
       {services.length > 0 ? (
         <table>
           <thead>

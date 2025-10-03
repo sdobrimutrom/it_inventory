@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import * as api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { Link } from 'react-router-dom';
 
 function ProjectListPage() {
   const [projects, setProjects] = useState([]);
@@ -27,6 +28,7 @@ function ProjectListPage() {
   return (
     <div className="container">
       <h2>Список проектов</h2>
+      <Link to="/projects/new" className="btn btn-primary">Создать проект</Link>
       {projects.length > 0 ? (
         <table>
           <thead>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import * as api from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { Link } from 'react-router-dom';
 
 function ServerListPage() {
   const [servers, setServers] = useState([]);
@@ -27,6 +28,7 @@ function ServerListPage() {
   return (
     <div className="container">
       <h2>Список серверов</h2>
+      <Link to="/servers/new" className="btn btn-primary">Добавить сервер</Link>
       {servers.length > 0 ? (
         <table>
           <thead>
