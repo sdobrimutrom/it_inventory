@@ -152,7 +152,8 @@ TEMPLATES = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000", # Порт, на котором работает ваш React-приложение
-    # "http://127.0.0.1:3000",
-    # Добавьте другие домены/порты, если ваш React будет развернут отдельно
+    "http://localhost:3000",
+    "http://127.0.0.1:3000", 
 ]
+
+CORS_ALLOW_CREDENTIALS = True

@@ -9,16 +9,26 @@ class Employee(models.Model):
     """
     ROLES = [
         ('DEV', 'Разработчик'),
-        ('QA', 'Тестировщик'),
         ('DEVOPS', 'DevOps Инженер'),
         ('PM', 'Менеджер Проекта'),
         ('ADMIN', 'Системный Администратор'),
         ('OTHER', 'Другое'),
+        ('CTO', 'CTO'),
+        ('ML', 'ML'),
+        ('Backend', 'Backend'),
+        ('Frontend', 'Frontend')
     ]
 
     first_name = models.CharField(max_length=100, verbose_name="Имя")
     last_name = models.CharField(max_length=100, verbose_name="Фамилия")
     email = models.EmailField(unique=True, verbose_name="Email")
+    telegram_username = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        unique=True, # Опционально: убедиться, что Telegram-ник уникален
+        verbose_name="Telegram Username"
+    )
     role = models.CharField(max_length=10, choices=ROLES, default='DEV', verbose_name="Роль")
     phone_number = models.CharField(max_length=20, blank=True, null=True, verbose_name="Номер телефона")
     hire_date = models.DateField(auto_now_add=True, verbose_name="Дата найма")
@@ -49,7 +59,6 @@ class Project(models.Model):
         related_name='managed_projects',
         verbose_name="Менеджер проекта"
     )
-    # Можно добавить M2M для всех участников проекта, если нужно
     developers = models.ManyToManyField(
         Employee,
         blank=True,
@@ -78,6 +87,12 @@ class Server(models.Model):
     disk_gb = models.IntegerField(default=100, validators=[MinValueValidator(1)], verbose_name="Диск (GB)")
     location = models.CharField(max_length=200, blank=True, verbose_name="Расположение (ЦОД/стойка)")
     is_active = models.BooleanField(default=True, verbose_name="Активен")
+    responsible_employees = models.ManyToManyField(
+        Employee,
+        blank=True,
+        related_name='managed_servers',
+        verbose_name="Ответственные сотрудники"
+    )
 
     class Meta:
         verbose_name = "Сервер"
@@ -100,7 +115,7 @@ class Service(models.Model):
     )
     server = models.ForeignKey(
         Server,
-        on_delete=models.SET_NULL, # Сервис может остаться, если сервер удален
+        on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name='services',
@@ -123,14 +138,6 @@ class Service(models.Model):
         verbose_name="Разработчики сервиса"
     )
     description = models.TextField(blank=True, verbose_name="Описание сервиса")
-    # Дополнительное поле для роли разработчика в сервисе, если нужно:
-    # service_developers = models.ManyToManyField(
-    #    Employee,
-    #    through='ServiceDeveloper',
-    #    through_fields=('service', 'developer'),
-    #    verbose_name="Разработчики сервиса с ролями"
-    # )
-
 
     class Meta:
         verbose_name = "Сервис"
@@ -139,17 +146,3 @@ class Service(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.project.name})"
-
-# Если нужна детальная роль разработчика в сервисе (через промежуточную модель)
-# class ServiceDeveloper(models.Model):
-#     service = models.ForeignKey(Service, on_delete=models.CASCADE)
-#     developer = models.ForeignKey(Employee, on_delete=models.CASCADE)
-#     role_in_service = models.CharField(max_length=100, blank=True, verbose_name="Роль в сервисе")
-#
-#     class Meta:
-#         unique_together = ('service', 'developer')
-#         verbose_name = "Разработчик сервиса"
-#         verbose_name_plural = "Разработчики сервиса"
-#
-#     def __str__(self):
-#         return f"{self.developer.first_name} {self.developer.last_name} - {self.service.name} ({self.role_in_service})"
