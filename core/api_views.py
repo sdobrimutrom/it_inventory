@@ -5,10 +5,8 @@ from rest_framework.decorators import action
 from .models import Employee, Project, Server, Service
 from .serializers import (
     EmployeeSerializer, ProjectSerializer, ServerSerializer, ServiceSerializer,
-    SmallEmployeeSerializer # Возможно, SmallEmployeeSerializer не понадобится здесь
 )
 
-# Заменяем EmployeeListAPIView и EmployeeDetailAPIView на ViewSet
 class EmployeeViewSet(viewsets.ModelViewSet):
     queryset = Employee.objects.all().order_by('last_name', 'first_name')
     serializer_class = EmployeeSerializer
@@ -47,7 +45,7 @@ class ProjectListAPIView(generics.ListCreateAPIView):
     serializer_class = ProjectSerializer
 
 class ProjectDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Project.objects.all().prefetch_related('developers').select_related('project_manager') # Для detail также предзагружаем
+    queryset = Project.objects.all().prefetch_related('developers').select_related('project_manager')
     serializer_class = ProjectSerializer
 
 class ServerListAPIView(generics.ListCreateAPIView):
@@ -55,7 +53,7 @@ class ServerListAPIView(generics.ListCreateAPIView):
     serializer_class = ServerSerializer
 
 class ServerDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Server.objects.all().prefetch_related('responsible_employees') # Для detail также предзагружаем
+    queryset = Server.objects.all().prefetch_related('responsible_employees') 
     serializer_class = ServerSerializer
 
 class ServiceListAPIView(generics.ListCreateAPIView):
@@ -63,5 +61,5 @@ class ServiceListAPIView(generics.ListCreateAPIView):
     serializer_class = ServiceSerializer
 
 class ServiceDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Service.objects.all().select_related('project', 'server').prefetch_related('developers') # Для detail также предзагружаем
+    queryset = Service.objects.all().select_related('project', 'server').prefetch_related('developers')
     serializer_class = ServiceSerializer

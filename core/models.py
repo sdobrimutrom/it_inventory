@@ -1,4 +1,3 @@
-# core/models.py
 from django.db import models
 from django.core.validators import URLValidator, MinValueValidator
 from django.utils import timezone
@@ -19,14 +18,23 @@ class Employee(models.Model):
         ('Frontend', 'Frontend')
     ]
 
-    first_name = models.CharField(max_length=100, verbose_name="Имя")
-    last_name = models.CharField(max_length=100, verbose_name="Фамилия")
-    email = models.EmailField(unique=True, verbose_name="Email")
+    first_name = models.CharField(
+        max_length=100, 
+        verbose_name="Имя"
+    )
+    last_name = models.CharField( 
+        max_length=100,
+        verbose_name="Фамилия"
+    )
+    email = models.EmailField(
+        unique=True, 
+        verbose_name="Email"
+    )
     telegram_username = models.CharField(
         max_length=100,
         blank=True,
         null=True,
-        unique=True, # Опционально: убедиться, что Telegram-ник уникален
+        unique=True,
         verbose_name="Telegram Username"
     )
     role = models.CharField(max_length=10, choices=ROLES, default='DEV', verbose_name="Роль")

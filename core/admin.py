@@ -1,8 +1,6 @@
-# core/admin.py
 from django.contrib import admin
 from .models import Employee, Project, Server, Service
 
-# Настройка для модели Employee
 @admin.register(Employee)
 class EmployeeAdmin(admin.ModelAdmin):
     list_display = ('first_name', 'last_name', 'email', 'telegram_username', 'role', 'is_active', 'hire_date')
@@ -19,8 +17,6 @@ class EmployeeAdmin(admin.ModelAdmin):
         }),
     )
 
-
-# Настройка для модели Server
 @admin.register(Server)
 class ServerAdmin(admin.ModelAdmin):
     list_display = ('name', 'ip_address', 'os', 'cpu_cores', 'ram_gb', 'disk_gb', 'is_active')
@@ -37,16 +33,14 @@ class ServerAdmin(admin.ModelAdmin):
             'fields': ('responsible_employees',)
         }),
     )
-    filter_horizontal = ('responsible_employees',) # Для удобного выбора M2M связей
+    filter_horizontal = ('responsible_employees',)
 
-# Inline для сервисов внутри проекта
 class ServiceInline(admin.TabularInline):
     model = Service
     extra = 1
     fields = ('name', 'server', 'is_critical', 'has_ci_cd', 'has_blue_green', 'repository_url', 'developers')
     filter_horizontal = ('developers',)
 
-# Настройка для модели Project
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ('name', 'project_manager', 'start_date', 'end_date', 'is_active')
@@ -67,7 +61,6 @@ class ProjectAdmin(admin.ModelAdmin):
     )
     inlines = [ServiceInline]
 
-# Настройка для модели Service
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
     list_display = ('name', 'project', 'server', 'is_critical', 'has_ci_cd', 'has_blue_green', 'repository_url_display')
